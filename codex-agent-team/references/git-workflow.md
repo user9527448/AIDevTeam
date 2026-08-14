@@ -37,6 +37,20 @@ If no repository exists:
 
 Planning may continue without Git. Do not run parallel code writers without isolated version control.
 
+Build a local-only plan first:
+
+```text
+python <skill-dir>/scripts/git_remote.py --path <project-root> plan --remote-url <remote-url>
+```
+
+After explicit approval, initialize only the repository metadata:
+
+```text
+python <skill-dir>/scripts/git_remote.py --path <project-root> init --branch main --confirm
+```
+
+This command never stages or commits files. Inspect ignore rules, sensitive candidates, and the exact baseline file list before separately asking approval for the baseline commit.
+
 ## Connect a remote
 
 Offer either an existing remote URL or creation through an available GitHub capability. Before mutation, confirm:
@@ -49,6 +63,16 @@ Offer either an existing remote URL or creation through an available GitHub capa
 - whether the remote is empty.
 
 Fetch and compare when the remote has history. Stop on unrelated history, unexpected default branches, authentication failure, or non-fast-forward updates. Never default to force push.
+
+Use the bundled helper in this order:
+
+```text
+python <skill-dir>/scripts/git_remote.py --path <project-root> inspect-remote --remote-url <remote-url>
+python <skill-dir>/scripts/git_remote.py --path <project-root> connect --remote-url <remote-url> --confirm
+python <skill-dir>/scripts/git_remote.py --path <project-root> first-push --confirm
+```
+
+`inspect-remote` is read-only. `connect` refuses to replace a differently or multiply configured remote. `first-push` requires a clean attached branch, no tracked sensitive-path candidates, one identical effective fetch/push URL, and an empty remote or a remote branch that already equals local `HEAD`. It pushes the captured commit through a fixed refspec, never force-pushes, and verifies that exact commit against the actual write URL before recording tracking state.
 
 ## Isolate task writes
 

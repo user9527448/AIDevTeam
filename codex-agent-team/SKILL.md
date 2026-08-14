@@ -22,6 +22,8 @@ Use Git as the version baseline for source code, formal documentation, and durab
 
 If the project is not a Git repository, explain the benefit and request confirmation before initialization. If no remote exists, guide the user to connect an existing repository or create one with available GitHub capabilities. Confirm repository owner, name, visibility, remote URL, baseline commit, and first push plan before external mutation.
 
+Use `scripts/git_remote.py` for deterministic onboarding. Run `plan` and `inspect-remote` before mutation. Invoke `init`, `connect`, or `first-push` only after the user approves the exact action, and pass `--confirm` only as the record of that approval. The helper never stages files, creates a baseline commit, replaces an existing remote, force-pushes, or pushes to unrelated remote history. It also requires one identical effective fetch/push URL and pushes the captured commit rather than a movable branch name.
+
 Never silently stash or commit user changes. Never store credentials, default to force push, rewrite user history, or automatically push/merge the default branch. Planning may continue without Git; code-writing concurrency must remain disabled or explicitly degraded until the required version safeguards exist.
 
 ## Establish the goal contract

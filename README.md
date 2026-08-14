@@ -20,30 +20,80 @@
 
 ## 当前状态
 
-仓库处于 MVP 阶段，已经包含：
+仓库处于 v0.1 发布候选准备阶段，已经包含：
 
 - 可校验的 `codex-agent-team` Skill。
 - 幂等的项目团队初始化脚本。
 - Git/Worktree/远程备份架构、Git Readiness 检测器、任务 Worktree/路径租约管理器与 `.ai-team/git.md` 状态入口。
+- 安全的 Git 初始化、远程检查、连接、首次推送和精确哈希校验助手。
 - 团队角色和任务交接协议。
 - 独立评审、质量退化检测和恢复规则。
 - PRD、FSD、需求评审结论和快速交付计划。
 
+## 环境要求
+
+- Codex，且当前环境支持 Skill；多 Agent 能力不可用时会按相同角色协议串行执行。
+- Python 3.10 或更高版本。
+- Git；代码并发与远程备份功能需要可用的 Git 仓库。
+
 ## 安装
 
-将整个 `codex-agent-team` 目录复制到 Codex 配置的 Skills 目录。例如：
+1. 克隆仓库：
+
+```bash
+git clone https://github.com/user9527448/AIDevTeam.git
+```
+
+2. 将仓库中的整个 `codex-agent-team` 目录复制到 Codex 的 Skills 目录：
 
 ```text
 ~/.codex/skills/codex-agent-team/
 ```
 
-安装后在目标项目目录中调用：
+Windows 默认位置通常是：
+
+```text
+%USERPROFILE%\.codex\skills\codex-agent-team\
+```
+
+3. 新建一个 Codex 任务，在目标项目目录中调用：
 
 ```text
 $codex-agent-team 帮我创建一个个人项目。我的需求是……
 ```
 
 Codex 将在目标项目中创建 `.ai-team/` 状态目录。初始化不会默认覆盖已有团队状态。
+
+## 第一次对话示例
+
+```text
+$codex-agent-team
+
+我要做一个个人记账 Web 应用。先帮我澄清需求和制定计划，
+然后组织产品、开发、测试和质量评审 Agent 完成交付。
+任何远程推送和部署操作都要先征得我的同意。
+```
+
+你只需要持续与项目负责人 Agent 对话。负责人会维护目标契约和任务图，按需创建子 Agent，并向你汇报里程碑、证据、风险与需要授权的外部操作。
+
+## Git 与远程备份
+
+以下命令也可用于单独验证接入流程；`plan` 和 `inspect-remote` 不修改仓库：
+
+```bash
+python codex-agent-team/scripts/git_remote.py --path /path/to/project plan --remote-url https://github.com/OWNER/REPO.git
+python codex-agent-team/scripts/git_remote.py --path /path/to/project inspect-remote --remote-url https://github.com/OWNER/REPO.git
+```
+
+只有在用户明确批准后，Agent 才能运行带 `--confirm` 的变更命令：
+
+```bash
+python codex-agent-team/scripts/git_remote.py --path /path/to/project init --branch main --confirm
+python codex-agent-team/scripts/git_remote.py --path /path/to/project connect --remote-url https://github.com/OWNER/REPO.git --confirm
+python codex-agent-team/scripts/git_remote.py --path /path/to/project first-push --confirm
+```
+
+初始化助手不会暂存或提交任何文件。首次推送助手会拒绝脏工作区、已跟踪的敏感路径、凭据或查询参数内嵌 URL、多个/不一致的读写地址、被占用的 remote 和不相关的远程历史。它使用固定提交哈希而非可移动的分支名推送，并针对实际写入地址重新读取远端哈希。
 
 ## 手动验证初始化器
 
@@ -62,6 +112,8 @@ python codex-agent-team/scripts/init_team.py --path /path/to/project
 - [项目计划](docs/04-project-plan.md)
 - [Git 基线变更请求](docs/05-change-request-git-baseline.md)
 - [Git 版本控制 ADR](docs/adr/ADR-001-git-version-control.md)
+- [贡献指南](CONTRIBUTING.md)
+- [安全策略](SECURITY.md)
 
 ## 重要限制
 

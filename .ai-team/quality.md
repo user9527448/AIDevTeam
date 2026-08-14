@@ -47,3 +47,37 @@
 - Degradation signals: none after recovery.
 - Recommended action: accept MVP and proceed to real-project Dogfood.
 - Residual risk: cross-client compatibility and end-to-end implementation remain to be validated.
+
+## T-011 producer verification
+
+- Status: independent review pending; the producer does not grant final approval.
+- Automated evidence: 18 remote-onboarding tests pass using isolated local repositories and bare remotes.
+- Covered boundaries: read-only plan, explicit init/connect/push confirmation, no implicit baseline commit, credential URL rejection, existing remote protection, dirty-worktree and tracked-sensitive-file rejection, unrelated-history rejection, unreachable-remote local preservation, exact remote hash verification, and upstream tracking.
+- Skill evidence: official `quick_validate.py` rules pass through an in-memory YAML compatibility loader because this machine does not have the validator's optional `PyYAML` dependency.
+- Residual risk: live authentication-failure messaging and non-GitHub providers still need Dogfood coverage.
+
+## T-011 initial independent review
+
+- Verdict: REWORK (4/12).
+- P0: fetch URL, push URL and verification target could differ through `pushurl`/URL rewriting, allowing an unchecked write target and false verification.
+- P1: query/fragment secrets were not rejected; pushing a movable branch name left a commit-selection race.
+- P2: plan-time status did not explicitly disable optional index refresh; private security reporting guidance was absent; documentation overclaimed safety before these defects were resolved.
+- Recovery: require one identical raw/effective fetch/push URL, reject query/fragment URLs, inspect and verify the actual write URL, roll back newly added rewritten remotes, push a captured commit with a fixed refspec, detect branch movement before tracking, disable optional status locks, add private-reporting guidance, and add targeted regression tests including `pushurl`, `pushInsteadOf`, and `insteadOf` cases.
+- Disposition: re-review required; no release or tag before PASS.
+
+## T-011 final independent review
+
+| Dimension | Score (0-2) | Evidence |
+|---|---:|---|
+| Requirement fit | 2 | Confirmation gates and exact-target backup behavior match the Git baseline decision |
+| Correctness | 2 | Raw/effective URL checks, fixed commit refspec and post-push verification close P0/P1 findings |
+| Completeness | 1 | Live authentication and provider variants remain Dogfood work |
+| Scope discipline | 2 | Changes remain within onboarding, release documentation and evidence state |
+| Consistency | 1 | Core docs agree; release/license state remains intentionally incomplete |
+| Maintainability | 2 | Guard helpers are localized and failure paths have deterministic tests |
+
+- Verdict: PASS (10/12); no P0/P1.
+- Independent checks: full diff review, all tests, rewrite-chain reproduction, fixed-refspec behavior, read-only index behavior, documentation and security-reporting consistency.
+- P2 follow-up closed after review: added a moved-branch test proving remote tracking/upstream are not updated when the local branch changes after the captured commit is remotely verified.
+- Evidence: 18/18 remote-onboarding tests, 31 passing tests across the full suite, one Windows symlink privilege skip, Skill validation pass, and live read-only GitHub inspection of `refs/heads/main`.
+- Residual risk: real credential-helper/proxy failures, non-GitHub providers and content-based secret scanning remain Dogfood or later hardening work.

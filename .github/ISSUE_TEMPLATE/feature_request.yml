@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose an improvement to the Agent team workflow
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: Describe the independent-developer problem, not only the proposed feature.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What should the user be able to accomplish?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example conversation or workflow
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Safety, compatibility, or scope considerations
