@@ -101,6 +101,11 @@ flowchart LR
 
 实现边界：只读检查可自动执行；`git init`、基线 commit、remote 变更、首次 push、创建远程仓库和 PR 必须遵循审批策略。默认不 force push、不自动 stash、不直推或合并默认分支。
 
+MVP 脚本：
+
+- `scripts/git_readiness.py`：只读检测 Git、仓库、工作区、remote 和敏感候选；显式参数可更新 `.ai-team/git.md`。
+- `scripts/git_task.py`：规划/创建任务分支与 Worktree、维护路径租约、检查结果 commit 是否越界。
+
 ### 4.4 项目负责人
 
 职责：

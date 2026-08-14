@@ -16,6 +16,15 @@ Inspect without mutation:
 
 Update `.ai-team/git.md` with facts and uncertainty. Do not record credentials.
 
+Run the bundled detector:
+
+```text
+python <skill-dir>/scripts/git_readiness.py --path <project-root> --json
+python <skill-dir>/scripts/git_readiness.py --path <project-root> --write-state
+```
+
+The first command is read-only. Use `--write-state` only when the durable status record should be refreshed.
+
 ## Onboard local Git
 
 If no repository exists:
@@ -53,6 +62,19 @@ agent/<task-id>-<role>
 
 Add `.worktrees/` to `.gitignore`. Give each parallel writer a separate Worktree and non-overlapping allowed paths. Record the lease in `.ai-team/tasks.md`.
 
+Plan or prepare an isolated task with:
+
+```text
+python <skill-dir>/scripts/git_task.py --path <project-root> plan --task-id T-101 --role development --allow "src/api/**"
+python <skill-dir>/scripts/git_task.py --path <project-root> prepare --task-id T-101 --role development --allow "src/api/**"
+```
+
+Before integration, validate the result branch or commit:
+
+```text
+python <skill-dir>/scripts/git_task.py --path <project-root> validate --task-id T-101 --result agent/t-101-development
+```
+
 Before accepting a task:
 
 1. inspect the result commit and diff from its baseline;
@@ -81,4 +103,3 @@ Record baseline commit, result commit, changed files, checks, reviewer verdict, 
 - Do not automatically push or merge the default branch.
 - Do not delete remotes, remote branches, repositories, or rewrite history without separate explicit authorization.
 - Prefer revert commits for published rollback. Preserve local commits when remote operations fail.
-

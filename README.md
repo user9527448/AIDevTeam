@@ -24,7 +24,7 @@
 
 - 可校验的 `codex-agent-team` Skill。
 - 幂等的项目团队初始化脚本。
-- Git/Worktree/远程备份架构与 `.ai-team/git.md` 状态入口；自动化执行仍在开发中。
+- Git/Worktree/远程备份架构、Git Readiness 检测器、任务 Worktree/路径租约管理器与 `.ai-team/git.md` 状态入口。
 - 团队角色和任务交接协议。
 - 独立评审、质量退化检测和恢复规则。
 - PRD、FSD、需求评审结论和快速交付计划。
@@ -67,7 +67,7 @@ python codex-agent-team/scripts/init_team.py --path /path/to/project
 
 - 本项目使用 Codex 原生能力，不提供独立 Agent 运行时。
 - 实际 Agent 数量、并发、工具和权限取决于当前 Codex 环境。
-- 当前已完成 Git 业务流程和状态设计，但尚未实现自动 `git init`、任务 Worktree 或 GitHub push。
+- 当前项目已初始化本地 Git 并建立基线提交；任务 Worktree 与越界检查已经实现，GitHub push 尚未执行，remote 等待用户提供。
 - “质量退化”只依据可观察行为判断，不声称检测模型内部智能状态。
 - 生产发布、删除、付费和密钥操作仍受 Codex 权限及用户授权约束。
 

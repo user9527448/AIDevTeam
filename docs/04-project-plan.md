@@ -58,12 +58,13 @@
 - [x] 记录 Git P0 变更请求与影响分析。
 - [x] 接受 Git/Worktree/远程备份架构决策。
 - [x] 将 Git Readiness Gate 写入 PRD、FSD 和 Skill。
-- [ ] 实现 Git 状态检测与 `.ai-team/git.md` 自动更新。
+- [x] 实现 Git 状态检测与 `.ai-team/git.md` 自动更新。
 - [ ] 实现本地仓库初始化和基线提交引导。
 - [ ] 实现远程仓库创建/连接及首次 push 引导。
-- [ ] 实现任务分支、Worktree、路径租约和集中合并。
+- [x] 实现任务分支、Worktree、路径租约和越界 diff 检查；集中合并流程待远程联调。
 - [ ] 实现任务 commit、质量评审和远程备份状态关联。
 - [ ] 覆盖脏工作区、非空远程、冲突、离线和认证失败测试。
+- [x] 当前项目初始化本地 Git，并建立首个可审计基线提交。
 
 ### Phase E：GitHub v0.1
 
