@@ -67,7 +67,7 @@ python codex-agent-team/scripts/init_team.py --path /path/to/project
 
 - 本项目使用 Codex 原生能力，不提供独立 Agent 运行时。
 - 实际 Agent 数量、并发、工具和权限取决于当前 Codex 环境。
-- 当前项目已初始化本地 Git 并建立基线提交；任务 Worktree 与越界检查已经实现，GitHub push 尚未执行，remote 等待用户提供。
+- 当前项目已初始化本地 Git、建立基线提交并连接 [GitHub 仓库](https://github.com/user9527448/AIDevTeam)；`main` 已完成首次推送和远程提交校验，任务 Worktree 与越界检查已经实现。
 - “质量退化”只依据可观察行为判断，不声称检测模型内部智能状态。
 - 生产发布、删除、付费和密钥操作仍受 Codex 权限及用户授权约束。
 
