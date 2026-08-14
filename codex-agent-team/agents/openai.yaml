@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Agent Team"
+  short_description: "Lead a reviewed AI Agent team in any Codex project"
+  default_prompt: "Use $codex-agent-team to initialize and lead an AI Agent team for this project."

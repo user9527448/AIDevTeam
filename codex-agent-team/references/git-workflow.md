@@ -1,0 +1,84 @@
+# Git workflow
+
+Read this file before any code-writing task, repository initialization, remote mutation, push, or pull request.
+
+## Git Readiness Gate
+
+Inspect without mutation:
+
+1. Git executable availability.
+2. Whether the project is a Git work tree.
+3. Current branch, HEAD, and detached state.
+4. Staged, unstaged, untracked, and ignored files.
+5. Existing user changes that must be protected.
+6. Ignore coverage for secrets, build artifacts, and `.worktrees/`.
+7. Remotes, URLs, tracking branches, and last known backup commit.
+
+Update `.ai-team/git.md` with facts and uncertainty. Do not record credentials.
+
+## Onboard local Git
+
+If no repository exists:
+
+1. Explain that Git provides task isolation, reviewable versions, rollback, and remote backup.
+2. Show the exact intended initialization and baseline files.
+3. Ask for confirmation before `git init` or the initial commit.
+4. Inspect likely secrets and ignore rules before staging.
+5. Never silently stash, stage, or commit existing user changes.
+
+Planning may continue without Git. Do not run parallel code writers without isolated version control.
+
+## Connect a remote
+
+Offer either an existing remote URL or creation through an available GitHub capability. Before mutation, confirm:
+
+- provider and owner;
+- repository name;
+- public/private visibility;
+- remote name and URL;
+- local branch and commit to push;
+- whether the remote is empty.
+
+Fetch and compare when the remote has history. Stop on unrelated history, unexpected default branches, authentication failure, or non-fast-forward updates. Never default to force push.
+
+## Isolate task writes
+
+Use:
+
+```text
+integration/<goal-id>
+agent/<task-id>-<role>
+.worktrees/<task-id>/
+```
+
+Add `.worktrees/` to `.gitignore`. Give each parallel writer a separate Worktree and non-overlapping allowed paths. Record the lease in `.ai-team/tasks.md`.
+
+Before accepting a task:
+
+1. inspect the result commit and diff from its baseline;
+2. reject changes outside allowed paths;
+3. verify tests against the result commit;
+4. use a different Agent for quality review;
+5. merge only reviewed commits into the integration branch;
+6. run integration checks before remote backup or PR creation.
+
+The reviewer is read-only and reviews a specific commit. The project lead owns merges and remote operations.
+
+## Commit and backup evidence
+
+Use commit messages shaped as:
+
+```text
+ait/<task-id>: <imperative summary>
+```
+
+Record baseline commit, result commit, changed files, checks, reviewer verdict, integration commit, PR, and backup status. Use `REMOTE_PENDING` when the remote is unavailable; do not claim backup until the expected commit is confirmed remotely.
+
+## Approval and rollback
+
+- Read-only Git inspection is automatic.
+- Request confirmation for repository initialization, baseline commit, remote creation or change, first push, and PR creation.
+- Do not automatically push or merge the default branch.
+- Do not delete remotes, remote branches, repositories, or rewrite history without separate explicit authorization.
+- Prefer revert commits for published rollback. Preserve local commits when remote operations fail.
+

@@ -1,0 +1,9 @@
+version: 1
+mode: dynamic
+review_required: true
+review_pass_score: 10
+review_max_score: 12
+max_rework_loops: 2
+user_language: auto
+version_control: required_for_code
+remote_backup: guided
